@@ -4,7 +4,7 @@
 
 Two datasets, published separately:
 
-1. **RFSD scoring dataset** (in preparation): financial-statement features sourced from RFSD and a future EFRSB case label, with time-based splits.
+1. **[RFSD scoring dataset](https://github.com/mtthwwrrn/book-keeper/releases/tag/scoring-v1.0.0):** financial-statement features and future observed EFRSB cases, with three chronological splits.
 2. **[Standalone EFRSB snapshot](https://github.com/mtthwwrrn/book-keeper/releases/tag/efrsb-v1.0.0):** 199,606 rows, one row per source entity in the original compilation. No filter based on RFSD membership.
 
 ## EFRSB snapshot
