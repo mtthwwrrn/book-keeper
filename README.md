@@ -1,13 +1,24 @@
-# book-keeper: RFSD and EFRSB
+# book-keeper: corporate bankruptcy risk data
 
-This release contains three separate datasets, not one merged financial table:
+Two datasets, published separately:
 
-1. **RFSD, 2011–2025.** The original financial statement panel, one Parquet file per year. The year is in the file name. These are unchanged copies of the source partitions.
-2. **RFSD × EFRSB by INN.** Exact overlap between the two sources, keyed by corporate taxpayer identifier. Read INN as text.
-3. **Standalone EFRSB.** The compiled registry snapshot, independent of the overlap filter.
+1. **RFSD scoring dataset** (in preparation): financial-statement features sourced from RFSD and a future EFRSB case label, with time-based splits.
+2. **[Standalone EFRSB snapshot](https://github.com/mtthwwrrn/book-keeper/releases/tag/efrsb-v1.0.0):** 199,606 rows, one row per source entity in the original compilation. No filter based on RFSD membership.
 
-## Sources and interpretation
+## EFRSB snapshot
 
-RFSD: Bondarkov, Ledenev and Skougarevskiy. [Original files and license](https://huggingface.co/datasets/irlspbru/RFSD) · [Data DOI](https://doi.org/10.5281/zenodo.14622208) · [Paper](https://doi.org/10.1038/s41597-025-05150-1). RFSD files are distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The UTF-8 CSV contains 11 columns and retains all rows from the compiled snapshot. For 1,345 records with uncertain organizational identity, only `first_case_year` and `is_active` are retained; other fields are blank. This is not a list of confirmed court declarations of bankruptcy, and missing data does not establish that a company is solvent.
 
-EFRSB: [Unified Federal Register of Bankruptcy Information (Fedresurs)](https://bankrot.fedresurs.ru/bankrupts), compiled as an independent snapshot; [Federal Law No. 127-FZ, Article 28(2)](https://www.consultant.ru/document/cons_doc_LAW_39331/1729ce292fc60c57f9e677f2ab0679ccb50772b2/) provides for redistribution of registry information. A match indicates the entity was observed in the registry, not necessarily that a court declared it bankrupt. A non-match is not proof of solvency. See release notes for exact coverage, field definitions and privacy handling.
+| Fields | Meaning |
+| --- | --- |
+| `inn`, `ogrn` | Corporate identifiers where retained. Read them as text. |
+| `name`, `region`, `category` | Registry name, region and legal-debtor category. |
+| `first_case_year`, `first_case_number` | Earliest observed case year and corresponding case number in the compilation. |
+| `last_status`, `status_update_date` | Status and update date retained by the compilation; not a current status certification. |
+| `is_active`, `guid` | Registry activity flag and source record identifier. |
+
+Source: [Unified Federal Register of Bankruptcy Information (Fedresurs)](https://bankrot.fedresurs.ru/bankrupts). [Article 28(2) of Federal Law No. 127-FZ](https://www.consultant.ru/document/cons_doc_LAW_39331/1729ce292fc60c57f9e677f2ab0679ccb50772b2/) provides for redistribution of registry information. This is an independently compiled snapshot, not an official publication by the registry operator.
+
+## RFSD attribution
+
+Bondarkov, Ledenev and Skougarevskiy. [RFSD source files and dataset card](https://huggingface.co/datasets/irlspbru/RFSD) · [Data DOI](https://doi.org/10.5281/zenodo.14622208) · [Paper](https://doi.org/10.1038/s41597-025-05150-1). The RFSD source data are licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
