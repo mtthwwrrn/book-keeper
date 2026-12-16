@@ -1,0 +1,25 @@
+field,role,type,description_ru,description_en,unit,rule_or_rfsd_lines,clip_min,clip_max,train_null_pct,validation_null_pct,test_null_pct
+firm_id,group_only,fixed_size_binary[16],Стабильный псевдоним юрлица внутри версии,Stable entity pseudonym within this release,bytes,keyed BLAKE2b-128 on normalized INN,,,0.0000,0.0000,0.0000
+year,time,int16,Год годовой отчётности,Statement year,year,y,,,0.0000,0.0000,0.0000
+as_of_year,time,int16,Год прогноза на 31 декабря,Prediction cutoff year at Dec 31,year,y + 1,,,0.0000,0.0000,0.0000
+target,label,int8,Наименьший наблюдаемый год дела попал в окно,Earliest observed case year falls inside the window,0 | 1,first observed case year in {y + 2; y + 3},,,0.0000,0.0000,0.0000
+log_assets,feature,float32,Логарифм активов,Signed log of total assets,signed log1p (RFSD scale),signed_log(1600),,,0.0000,0.0000,0.0000
+log_revenue,feature,float32,Логарифм выручки с сохранением знака,Signed log of revenue,signed log1p (RFSD scale),signed_log(2110),,,25.4652,16.9710,17.1613
+log_equity,feature,float32,Логарифм капитала с сохранением знака,Signed log of equity,signed log1p (RFSD scale),signed_log(1300),,,1.8385,1.4484,1.4781
+fixed_assets_share,feature,float32,Основные средства / активы,Fixed assets / total assets,ratio,1150 / 1600,0,1,65.0404,56.2936,53.1299
+current_assets_share,feature,float32,Оборотные активы / активы,Current assets / total assets,ratio,1200 / 1600,0,1,1.4793,0.4802,0.4392
+inventory_share,feature,float32,Запасы / активы,Inventories / total assets,ratio,1210 / 1600,0,1,39.9574,30.3016,29.8535
+receivables_share,feature,float32,Дебиторская задолженность / активы,Receivables / total assets,ratio,1230 / 1600,0,1,19.3702,10.7555,9.4132
+cash_share,feature,float32,Денежные средства и эквиваленты / активы,Cash and cash equivalents / total assets,ratio,1250 / 1600,0,1,19.0635,7.3601,6.0647
+equity_ratio,feature,float32,Капитал / активы,Equity / total assets,ratio,1300 / 1600,-5,1,1.8399,1.4484,1.4781
+retained_earnings_ratio,feature,float32,Нераспределённая прибыль (непокрытый убыток) / активы,Retained earnings (accumulated deficit) / total assets,ratio,1370 / 1600,-5,1,59.1168,62.7828,65.6095
+long_term_liabilities_share,feature,float32,Долгосрочные обязательства / активы,Non-current liabilities / total assets,ratio,1400 / 1600,0,5,82.2882,64.0246,57.4285
+current_liabilities_share,feature,float32,Краткосрочные обязательства / активы,Current liabilities / total assets,ratio,1500 / 1600,0,5,16.2150,9.9254,9.0793
+payables_share,feature,float32,Кредиторская задолженность / активы,Accounts payable / total assets,ratio,1520 / 1600,0,5,19.7576,12.2338,11.1962
+nwc_to_assets,feature,float32,Чистый оборотный капитал / активы,Net working capital / total assets,ratio,(1200 - 1500) / 1600,-5,1,16.5751,10.0392,9.1758
+roa,feature,float32,Чистая прибыль / активы на конец года,Net income / year-end assets,ratio,2400 / 1600,-3,3,18.7987,10.7439,10.5453
+operating_profit_to_assets,feature,float32,Прибыль от продаж / активы на конец года,Profit from sales / year-end assets,ratio,2200 / 1600,-3,3,22.1084,15.8088,15.1261
+current_ratio,feature,float32,Оборотные активы / краткосрочные обязательства,Current assets / current liabilities,ratio,1200 / 1500,0,20,16.5761,13.9667,13.5415
+cash_ratio,feature,float32,Денежные средства и эквиваленты / краткосрочные обязательства,Cash and cash equivalents / current liabilities,ratio,1250 / 1500,0,10,26.7799,17.2450,16.2714
+asset_turnover,feature,float32,Выручка / активы на конец года,Revenue / year-end assets,ratio,2110 / 1600,0,50,25.4652,16.9710,17.1613
+net_margin,feature,float32,Чистая прибыль / выручка,Net income / revenue,ratio,2400 / 2110,-5,2,25.4819,23.2873,22.8199

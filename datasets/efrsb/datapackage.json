@@ -1,0 +1,179 @@
+{
+  "profile": "tabular-data-package",
+  "name": "efrsb-debtor-records",
+  "title": "EFRSB: Russian Debtor Records (1998–2026)",
+  "title_ru": "ЕФРСБ: записи о должниках (1998–2026)",
+  "description": "Unofficial book-keeper snapshot. The range is based on observed case years; 2026 is partial.",
+  "sources": [
+    {
+      "title": "EFRSB / Fedresurs",
+      "path": "https://bankrot.fedresurs.ru/bankrupts"
+    }
+  ],
+  "resources": [
+    {
+      "profile": "tabular-data-resource",
+      "name": "efrsb",
+      "path": "efrsb_all.csv",
+      "encoding": "utf-8",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "bytes": 81916220,
+      "dialect": {
+        "delimiter": ",",
+        "header": true
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "inn",
+            "title": "Tax identification number",
+            "type": "string",
+            "description": "Ten-digit tax ID, including any leading zero. Blank in masked rows.",
+            "title_ru": "ИНН",
+            "description_ru": "Текст из 10 цифр, включая ведущий ноль. Пусто в скрытых строках.",
+            "parquetType": "string",
+            "constraints": {
+              "pattern": "^[0-9]{10}$"
+            }
+          },
+          {
+            "name": "ogrn",
+            "title": "State registration number",
+            "type": "string",
+            "description": "Thirteen-digit state registration number. Blank in masked rows.",
+            "title_ru": "ОГРН",
+            "description_ru": "Текст из 13 цифр. Пусто в скрытых строках.",
+            "parquetType": "string",
+            "constraints": {
+              "pattern": "^[0-9]{13}$"
+            }
+          },
+          {
+            "name": "name",
+            "title": "Entity name",
+            "type": "string",
+            "description": "Entity name in the registry record; may not be current.",
+            "title_ru": "Название организации",
+            "description_ru": "Название из реестровой записи, не обязательно актуальное.",
+            "parquetType": "string"
+          },
+          {
+            "name": "region",
+            "title": "Region",
+            "type": "string",
+            "description": "Region label as recorded; not harmonized.",
+            "title_ru": "Регион",
+            "description_ru": "Регион как в источнике. Не нормализован.",
+            "parquetType": "string"
+          },
+          {
+            "name": "category",
+            "title": "Debtor category",
+            "type": "string",
+            "description": "Debtor category as recorded, not a case outcome.",
+            "title_ru": "Категория должника",
+            "description_ru": "Текст категории из реестра. Не исход дела.",
+            "parquetType": "string"
+          },
+          {
+            "name": "first_case_year",
+            "title": "Earliest observed case year",
+            "type": "integer",
+            "description": "Minimum year parsed from available case numbers per INN; not necessarily the year of the first case ever.",
+            "title_ru": "Минимальный наблюдаемый год дела",
+            "description_ru": "Минимальный год из доступных номеров дел по ИНН. Не обязательно год самого первого дела.",
+            "parquetType": "int16",
+            "constraints": {
+              "minimum": 1998,
+              "maximum": 2026
+            }
+          },
+          {
+            "name": "first_case_number",
+            "title": "Case number",
+            "type": "string",
+            "description": "Court case reference from the selected registry record.",
+            "title_ru": "Номер дела",
+            "description_ru": "Номер дела из реестра, связанный с выбранной записью.",
+            "parquetType": "string"
+          },
+          {
+            "name": "last_status",
+            "title": "Selected record status",
+            "type": "string",
+            "description": "Verbatim status from a selected export record. Neither a real-time status nor a verified court verdict.",
+            "title_ru": "Статус из записи",
+            "description_ru": "Текст из выбранной записи выгрузки. Не гарантирует статус сегодня или судебное решение.",
+            "parquetType": "string"
+          },
+          {
+            "name": "status_update_date",
+            "title": "Status update date",
+            "type": "datetime",
+            "description": "Source status update date, not the download date or court decision date.",
+            "title_ru": "Дата обновления статуса",
+            "description_ru": "Дата, указанная для статуса. Не дата извлечения данных и не дата решения суда.",
+            "parquetType": "date32[day]",
+            "format": "%Y-%m-%dT%H:%M:%S"
+          },
+          {
+            "name": "is_active",
+            "title": "Source active flag",
+            "type": "boolean",
+            "description": "Source-derived active flag, not proof of solvency; a missing source flag may have been stored as false.",
+            "title_ru": "Флаг активности",
+            "description_ru": "Флаг активности из обработки источника. Не означает, что фирма платёжеспособна; отсутствующее поле источника могло стать false.",
+            "parquetType": "bool",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "guid",
+            "title": "Registry GUID",
+            "type": "string",
+            "description": "Registry record identifier as text. Blank in masked rows.",
+            "title_ru": "GUID записи",
+            "description_ru": "Текстовый идентификатор записи реестра. Пусто в скрытых строках.",
+            "parquetType": "string",
+            "constraints": {
+              "pattern": "^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$"
+            }
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "profile": "tabular-data-resource",
+      "name": "case-year-coverage",
+      "path": "coverage_by_case_year.csv",
+      "encoding": "ascii",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "schema": {
+        "fields": [
+          {
+            "name": "first_case_year",
+            "type": "integer",
+            "description": "Empty cell: records without a parsed case year."
+          },
+          {
+            "name": "records",
+            "type": "integer",
+            "constraints": {
+              "required": true,
+              "minimum": 1
+            }
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    }
+  ]
+}

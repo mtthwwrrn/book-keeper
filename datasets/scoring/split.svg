@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="384" viewBox="0 0 1140 384" role="img" aria-labelledby="title description">
+<title id="title">RFSD × ЕФРСБ · Доля положительных меток / Positive label rate</title>
+<desc id="description">Train: 119,918 of 11,595,491 (1.0342%). Validation: 13,594 of 1,929,391 (0.7046%). Test: 11,480 of 1,864,880 (0.6156%). Earliest observed case year, not a bankruptcy judgment.</desc>
+<rect width="1140" height="384" rx="18" fill="#102337"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="34" y="46" text-anchor="start" font-weight="600" font-size="27" fill="#F5F9FB">Доля положительных меток  /  Positive label rate</text>
+<text x="1106" y="45" text-anchor="end" font-weight="600" font-size="18" fill="#92DCD8">RFSD × ЕФРСБ    1.0.0</text>
+<text x="34" y="97" text-anchor="start" font-weight="400" font-size="16" fill="#BDD1E0">Выборка / Split</text>
+<text x="211" y="97" text-anchor="start" font-weight="400" font-size="16" fill="#BDD1E0">Годы дел / Case years</text>
+<text x="462" y="97" text-anchor="start" font-weight="400" font-size="16" fill="#BDD1E0">Доля / Rate</text>
+<text x="890" y="97" text-anchor="start" font-weight="400" font-size="16" fill="#BDD1E0">События / Positive rows</text>
+<text x="34" y="147" text-anchor="start" font-weight="600" font-size="22" fill="#F5F9FB">train</text>
+<text x="211" y="147" text-anchor="start" font-weight="400" font-size="21" fill="#F5F9FB">2014 – 2021</text>
+<rect x="462" y="129" width="270" height="20" rx="4" fill="#253E52"/>
+<rect x="462" y="129" width="232.69" height="20" rx="4" fill="#71D5C9"/>
+<text x="752" y="147" text-anchor="start" font-weight="600" font-size="21" fill="#71D5C9">1.0342%</text>
+<text x="890" y="147" text-anchor="start" font-weight="400" font-size="20" fill="#F5F9FB">119 918 / 11 595 491</text>
+<text x="34" y="211" text-anchor="start" font-weight="600" font-size="22" fill="#F5F9FB">validation</text>
+<text x="211" y="211" text-anchor="start" font-weight="400" font-size="21" fill="#F5F9FB">2022 – 2023</text>
+<rect x="462" y="193" width="270" height="20" rx="4" fill="#253E52"/>
+<rect x="462" y="193" width="158.53" height="20" rx="4" fill="#9FC4FF"/>
+<text x="752" y="211" text-anchor="start" font-weight="600" font-size="21" fill="#9FC4FF">0.7046%</text>
+<text x="890" y="211" text-anchor="start" font-weight="400" font-size="20" fill="#F5F9FB">13 594 / 1 929 391</text>
+<text x="34" y="275" text-anchor="start" font-weight="600" font-size="22" fill="#F5F9FB">test</text>
+<text x="211" y="275" text-anchor="start" font-weight="400" font-size="21" fill="#F5F9FB">2024 – 2025</text>
+<rect x="462" y="257" width="270" height="20" rx="4" fill="#253E52"/>
+<rect x="462" y="257" width="138.51" height="20" rx="4" fill="#F2C483"/>
+<text x="752" y="275" text-anchor="start" font-weight="600" font-size="21" fill="#F2C483">0.6156%</text>
+<text x="890" y="275" text-anchor="start" font-weight="400" font-size="20" fill="#F5F9FB">11 480 / 1 864 880</text>
+<rect x="34" y="307" width="1072" height="1" rx="0" fill="#426079"/>
+<text x="34" y="339" text-anchor="start" font-weight="400" font-size="17" fill="#BDD1E0">Учитываем первый известный год дела в выгрузке, а не решение о банкротстве.</text>
+<text x="34" y="363" text-anchor="start" font-weight="400" font-size="17" fill="#BDD1E0">The label uses the earliest observed case year, not a bankruptcy judgment.</text>
+</g></svg>

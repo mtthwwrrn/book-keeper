@@ -1,0 +1,110 @@
+{
+  "rows": 199606,
+  "columns": 11,
+  "masked_rows": 1345,
+  "non_null_unique_ids": {
+    "inn": 198261,
+    "ogrn": 198261,
+    "guid": 198261
+  },
+  "inn_with_leading_zero": 8865,
+  "category_count": 12,
+  "region_count": 89,
+  "null_by_column": {
+    "inn": 1345,
+    "ogrn": 1345,
+    "name": 1345,
+    "region": 1345,
+    "category": 1345,
+    "first_case_year": 14255,
+    "first_case_number": 15406,
+    "last_status": 1990,
+    "status_update_date": 18585,
+    "is_active": 0,
+    "guid": 1345
+  },
+  "case_year": {
+    "min": 1998,
+    "max": 2026,
+    "rows_with_year": 185351,
+    "rows_by_year": {
+      "1998": 1,
+      "1999": 1,
+      "2000": 3,
+      "2001": 34,
+      "2002": 14,
+      "2003": 7,
+      "2004": 21,
+      "2005": 58,
+      "2006": 85,
+      "2007": 99,
+      "2008": 251,
+      "2009": 1231,
+      "2010": 3925,
+      "2011": 10126,
+      "2012": 11774,
+      "2013": 12084,
+      "2014": 15466,
+      "2015": 14497,
+      "2016": 14092,
+      "2017": 16179,
+      "2018": 13442,
+      "2019": 13357,
+      "2020": 10027,
+      "2021": 12096,
+      "2022": 6850,
+      "2023": 10875,
+      "2024": 7436,
+      "2025": 7336,
+      "2026": 3984
+    },
+    "partial_latest_year": true
+  },
+  "status_update_date": {
+    "min": "2002-07-29",
+    "max": "2026-11-12"
+  },
+  "source_active_flag": {
+    "false": 140463,
+    "true": 59143
+  },
+  "verification": {
+    "matched_cells": 2195666,
+    "matched_rows": 199606,
+    "masked_rows_keep_only": [
+      "first_case_year",
+      "is_active"
+    ],
+    "parquet_arrow_types": {
+      "inn": "string",
+      "ogrn": "string",
+      "name": "string",
+      "region": "string",
+      "category": "string",
+      "first_case_year": "int16",
+      "first_case_number": "string",
+      "last_status": "string",
+      "status_update_date": "date32[day]",
+      "is_active": "bool",
+      "guid": "string"
+    }
+  },
+  "files": {
+    "efrsb_all.csv": {
+      "bytes": 81916220,
+      "sha256": "28133b0dee10abb06bd61f45f80d9a60316a8ccc5bc3e13f2a93bb837d999a13"
+    },
+    "efrsb_all.parquet": {
+      "bytes": 10959522,
+      "sha256": "2a91d2331bb6d77ee66660b701b8ea4095d11de06ea90329df307473dc8f9be6"
+    },
+    "coverage_by_case_year.csv": {
+      "bytes": 308,
+      "sha256": "42c3391df557e280af702b23c29bede23b752455f7f7fdc61d933da093b997f3"
+    },
+    "coverage.svg": {
+      "bytes": 5799,
+      "sha256": "caaf7bef1422d3867efe2e0ede6b60c5186b4ad74a039cc5abdfc92c91045d7d"
+    }
+  }
+}
