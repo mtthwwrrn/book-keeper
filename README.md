@@ -1,11 +1,15 @@
 # book-keeper: corporate bankruptcy risk data
 
+[Русская версия](README.ru.md)
+
 Two datasets, published separately:
 
 1. **RFSD scoring dataset** (in preparation): financial-statement features sourced from RFSD and a future EFRSB case label, with time-based splits.
 2. **[Standalone EFRSB snapshot](https://github.com/mtthwwrrn/book-keeper/releases/tag/efrsb-v1.0.0):** 199,606 rows, one row per source entity in the original compilation. No filter based on RFSD membership.
 
 ## EFRSB snapshot
+
+Earliest observed case years: **1998–2026** (14,255 missing). Recorded status-update dates: **2002-07-29 to 2026-11-12** (18,585 missing). These ranges describe values in the snapshot, not complete registry coverage; 2026 is partial.
 
 The UTF-8 CSV contains 11 columns and retains all rows from the compiled snapshot. For 1,345 records with uncertain organizational identity, only `first_case_year` and `is_active` are retained; other fields are blank. This is not a list of confirmed court declarations of bankruptcy, and missing data does not establish that a company is solvent.
 
